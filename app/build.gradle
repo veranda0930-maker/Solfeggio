@@ -4,3 +4,38 @@ plugins {
 
 android {
     namespace 'com.veranda.solfeggio'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.veranda.solfeggio"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.1"
+    }
+
+    signingConfigs {
+        app {
+            storeFile file('../keystore/solfeggio.keystore')
+            storeType 'PKCS12'
+            storePassword 'solfeggio2026'
+            keyAlias 'solfeggio'
+            keyPassword 'solfeggio2026'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.app
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
